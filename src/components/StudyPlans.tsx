@@ -127,7 +127,11 @@ export const StudyPlans: React.FC = () => {
           {plans.map((plan, i) => (
             <div
               key={i}
-              ref={el => (cardsRef.current[i] = el)}
+              ref={(el: HTMLDivElement | null) => {
+  if (el) {
+    cardsRef.current[i] = el;
+  }
+}}
               className="group relative p-1 rounded-2xl bg-gradient-to-b from-white/10 to-white/5 hover:from-brand-500/50 hover:to-purple-500/50 transition-all duration-500 opacity-0" // Added initial opacity-0 class to prevent FOUC
             >
               <div className="relative h-full bg-gray-950 rounded-xl p-6 border border-white/5 transition-all duration-300 group-hover:border-transparent flex flex-col">
@@ -150,7 +154,11 @@ export const StudyPlans: React.FC = () => {
                     </div>
                     <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
                         <div 
-                            ref={el => (progressRef.current[i] = el)}
+                           ref={(el: HTMLDivElement | null) => {
+  if (el) {
+    progressRef.current[i] = el;
+  }
+}}
                             className={`h-full ${plan.progressColor} group-hover:brightness-125 group-hover:scale-x-105 origin-left transition-all duration-300`} 
                             style={{ width: "0%" }}
                         />

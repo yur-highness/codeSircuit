@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Features } from './components/Features';
 import { Workflow } from './components/Workflow';
@@ -24,7 +23,7 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-950 text-white selection:bg-brand-500 selection:text-white overflow-x-hidden">
-      <Navbar />
+     
       <main>
         <Hero />
         <Stats />

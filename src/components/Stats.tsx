@@ -38,7 +38,11 @@ export const Stats: React.FC = () => {
                     {stats.map((stat, i) => (
                         <div 
                             key={i} 
-                            ref={el => (itemsRef.current[i] = el)}
+                            ref={(el: HTMLDivElement | null) => {
+  if (el) {
+    itemsRef.current[i] = el;
+  }
+}}
                             className="space-y-2"
                         >
                             <div className="text-3xl md:text-4xl font-bold text-white tracking-tight">{stat.value}</div>

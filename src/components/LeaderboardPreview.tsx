@@ -75,7 +75,11 @@ export const LeaderboardPreview: React.FC = () => {
                             {users.map((user, i) => (
                                 <div 
                                     key={i}
-                                    ref={el => (rowsRef.current[i] = el)}
+                                    ref={(el: HTMLDivElement | null) => {
+  if (el) {
+    rowsRef.current[i] = el;
+  }
+}}
                                     className={`flex items-center justify-between p-3 rounded-lg border ${
                                         i === 0 ? 'bg-gradient-to-r from-yellow-500/10 to-transparent border-yellow-500/20' : 
                                         'bg-transparent hover:bg-white/5 border-transparent'

@@ -58,7 +58,11 @@ export const Workflow: React.FC = () => {
             {steps.map((step, i) => (
                 <div 
                     key={i} 
-                    ref={el => (stepsRef.current[i] = el)}
+                    ref={(el: HTMLDivElement | null) => {
+  if (el) {
+    stepsRef.current[i] = el;
+  }
+}}
                     className="relative flex flex-col items-center text-center z-10"
                 >
                     <div className="w-24 h-24 rounded-full bg-gray-900 border border-white/10 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(59,130,246,0.1)] group hover:scale-110 transition-transform duration-300 hover:border-brand-500/50">
